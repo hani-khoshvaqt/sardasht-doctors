@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دکتر های سردشت</title>
+    <style>
+        body {font-family: Tahoma, sans-serif; background: #f2f6f8;
+              max-width: 500px; margin: auto; padding: 16px; }
+        h1 { text-align: center; color: #0f766e; }
+        form { display: flex; gap: 8px; margin-bottom: 16px; }
+        input { flex: 1; padding: 12px; border: 1px solid #ccc;
+                border-radius: 8px; }
+        button { padding: 12px 20px; border: 0; border-radius: 9px;
+                 background: #0f766e; color: white; }
+         .card { background: white; border-radius: 12px; padding: 16px;
+                 margin-bottom: 12px; box-shadow: 0px 8px #0001; }
+         .card a { display: block; text-align: center; background: #0f766e;
+                   color: white; padding: 12px; border-radius: 8px;
+                   text-decoration: none; }
+    </style>
+</head>
+<body>
+    <h1>دکتر های سردشت</h1>
+
+    <form>
+        <input name="q" value="{{ q }}" placeholder="نام یا تخصص دکتر">
+        <button>جستجو</button>
+    </form>
+
+    {% if not doctors %}
+         <p>دکتری پیدا نشد</p>
+    {% endif %}
+
+    {% for d in doctors %}
+    <div class="card">
+        <h2>{{ d.name }}</h2>
+        <p>تخصص: {{ d.specialty }}</p>
+        <p>ادرس: {{ d.address }}</p>
+        <p>ساعت کاری: {{ d.hours }}</p>
+        <a href="tel:{{ d.phone }}">تماس</a>
+    </div>
+    {% endfor %}
+</body>
+</html>
