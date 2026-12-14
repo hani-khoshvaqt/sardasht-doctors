@@ -11,7 +11,7 @@ A simple, mobile-friendly web directory of doctors in Sardasht.
 ## Tech Stack
 Python, Flask, SQLite, HTML, CSS
 
-##Run Locally (Windows)
+## Run Locally (Windows)
 ```
 python -m venv venv
 venv\Scripts\activate
