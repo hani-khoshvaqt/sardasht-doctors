@@ -33,5 +33,13 @@ def add():
         return redirect("/")
     return render_template("add.html")
 
+@app.route("/delete/<int:doctor_id>", methods=["POST"])
+def delete(doctor_id):
+    conn = sqlite3.connect("doctors.db")
+    conn.execute("DELETE FROM doctors WHERE id = ?", (doctor_id,))
+    conn.commit()
+    conn.close()
+    return redirect("/")
+
 if __name__ == "__main__":
     app.run(debug=True)
